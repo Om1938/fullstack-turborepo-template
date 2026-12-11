@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # Node types must match the runtime major (Node 24, see .nvmrc/engines).
+      # Bump them together with the runtime, not on their own.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       # Batch related updates to reduce PR noise.
       react:
@@ -26,3 +31,7 @@ updates:
     directories: ['/apps/api', '/apps/web']
     schedule:
       interval: monthly
+    ignore:
+      # Stay on the Node LTS line used everywhere else (Node 24).
+      - dependency-name: 'node'
+        update-types: ['version-update:semver-major']
